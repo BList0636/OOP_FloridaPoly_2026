@@ -6,7 +6,7 @@ class MyException{
 public:
     MyException(int ec, const std::string& em) : errCode(ec), errMes(em) {}
 
-    void printErrorMes(){
+    void printErrorMes() const{
         std::cout << "Error Code: " << errCode << " | " << errMes << std::endl;
     }
 private:
@@ -23,10 +23,13 @@ public:
             throw 777;
         }
         if (num * denom < 0){
-            throw "Negative";
+            throw std::string("Negative fraction");
         }
-        if (num / denom > 100){
-            throw MyException(100, "Too big");
+        if (num / denom > 100) {
+            throw MyException(100, "The quotient is too big");
+        }
+        if (num % 2 == 0) {
+            throw std::logic_error("The numerator is even");
         }
         return num/denom;
     }
@@ -47,10 +50,10 @@ int main(){
     catch(int ex){
         std::cout << "Error code: " << ex << std::endl;
     }
-    catch(char const* ex){
+    catch(const std::string& ex){
         std::cout << "Error: " << ex << std::endl;
     }
-    catch(MyException ex){
+    catch(const MyException& ex){
         ex.printErrorMes();
     }
     catch(...){
